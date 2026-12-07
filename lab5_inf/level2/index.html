@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — управление проектами</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="logo">Task<span>Flow</span></div>
+            <p class="sidebar__caption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+            <nav class="menu">
+                <a class="menu__item menu__item--active" href="#board">Доска проектов</a>
+                <a class="menu__item" href="#tasks">Мои задачи</a>
+                <a class="menu__item" href="#team">Команда</a>
+                <a class="menu__item" href="#reports">Отчёты</a>
+            </nav>
+            <div class="team-box" id="team"><strong>Команда разработки</strong><span>8 участников · 4 проекта</span></div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div class="topbar__titles"><p>ПРОЕКТЫ / РАЗРАБОТКА</p><h1>Планирование задач</h1></div>
+                <div class="topbar__right"><span class="online-dot">● Команда онлайн</span><button type="button">＋ Новая задача</button></div>
+            </header>
+
+            <section class="summary" id="reports">
+                <article class="summary-card"><span>Всего задач</span><strong>36</strong><small>За текущий спринт</small></article>
+                <article class="summary-card"><span>В работе</span><strong>12</strong><small>3 задачи на сегодня</small></article>
+                <article class="summary-card"><span>Завершено</span><strong>18</strong><small>+4 за неделю</small></article>
+                <article class="summary-card summary-card--late"><span>Просрочено</span><strong>6</strong><small>Требуют внимания</small></article>
+            </section>
+
+            <section class="board" id="board">
+                <div class="board-heading"><div><h2>Доска задач</h2><p>Спринт № 12 · 1–14 декабря 2026</p></div><span class="board-filter">Все исполнители⌄</span></div>
+                <div class="columns" id="tasks">
+                    <section class="task-column task-column--todo">
+                        <header><h3>К выполнению</h3><span>08</span></header>
+                        <article class="task-card"><div class="task-card__top"><span class="priority priority--medium">СРЕДНИЙ</span><span>•••</span></div><h4>Подготовить структуру базы данных</h4><p>Описать основные сущности и связи между таблицами.</p><div class="task-card__footer"><span>DB-104</span><span class="assignee">ИК</span></div></article>
+                        <article class="task-card"><div class="task-card__top"><span class="priority priority--low">НИЗКИЙ</span><span>•••</span></div><h4>Обновить документацию API</h4><p>Добавить описание новых методов авторизации.</p><div class="task-card__footer"><span>DOC-28</span><span class="assignee assignee--blue">МП</span></div></article>
+                        <article class="task-card"><div class="task-card__top"><span class="priority priority--high">ВЫСОКИЙ</span><span>•••</span></div><h4>Согласовать макет личного кабинета</h4><p>Получить обратную связь от заказчика.</p><div class="task-card__footer"><span>UX-51</span><span class="assignee assignee--purple">АД</span></div></article>
+                    </section>
+
+                    <section class="task-column task-column--progress">
+                        <header><h3>В работе</h3><span>12</span></header>
+                        <article class="task-card task-card--featured"><div class="task-card__top"><span class="priority priority--high">ВЫСОКИЙ</span><span>•••</span></div><h4>Разработать модуль авторизации</h4><p>Реализовать вход, выход и восстановление пароля.</p><div class="progress"><span></span></div><small>Выполнено 65%</small><div class="task-card__footer"><span>AUTH-17</span><span class="assignee assignee--purple">АД</span></div></article>
+                        <article class="task-card"><div class="task-card__top"><span class="priority priority--medium">СРЕДНИЙ</span><span>•••</span></div><h4>Интеграция платёжного сервиса</h4><p>Проверить тестовые платежи и обработку ошибок.</p><div class="task-card__footer"><span>PAY-09</span><span class="assignee assignee--blue">МП</span></div></article>
+                    </section>
+
+                    <section class="task-column task-column--done">
+                        <header><h3>Готово</h3><span>16</span></header>
+                        <article class="task-card"><div class="task-card__top"><span class="priority priority--low">НИЗКИЙ</span><span>•••</span></div><h4>Создать репозиторий проекта</h4><p>Настроить ветки и правила совместной работы.</p><div class="task-card__footer"><span>DEV-01</span><span class="assignee">ИК</span></div></article>
+                        <article class="task-card"><div class="task-card__top"><span class="priority priority--medium">СРЕДНИЙ</span><span>•••</span></div><h4>Собрать дизайн-систему</h4><p>Подготовить основные цвета и компоненты.</p><div class="task-card__footer"><span>UI-12</span><span class="assignee assignee--purple">АД</span></div></article>
+                    </section>
+                </div>
+            </section>
+            <section class="margin-demo-panel"><h2>Проверка отступов</h2><div class="margin-demo"><p>Первый блок с margin: 20px 0.</p><p>Второй блок с margin: 20px 0.</p></div><div class="margin-demo__wrapper"><p>Внутри flow-root схлопывание с внешним родителем предотвращено.</p></div><p class="box-note">Пример content-box: width 200 px + padding 32 px + border 2 px = 234 px.</p></section>
+            <section class="activity"><h2>Последняя активность</h2><p><strong>Мария Петрова</strong> переместила задачу «Интеграция платёжного сервиса» в работу · 10:42</p></section>
+        </main>
+    </div>
+</body>
+</html>

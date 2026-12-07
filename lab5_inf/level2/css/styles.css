@@ -1,0 +1,453 @@
+/* --- Блочная модель --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Пример content-box: width 200px + padding 16px * 2 + border 1px * 2 = 234px. */
+.content-box-example {
+    box-sizing: content-box;
+    width: 200px;
+    padding: 16px;
+    border: 1px solid #ccc;
+}
+
+body {
+    margin: 0;
+    color: #25334a;
+    background: #f4f6fa;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Вложенный каркас: боковая панель и рабочая область --- */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    flex: 0 0 235px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 27px 18px;
+    color: #fff;
+    background: #1e2b43;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #65d6b1;
+}
+
+.sidebar__caption {
+    margin: 0 0 -18px;
+    color: #8797b0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu__item {
+    display: block;
+    padding: 12px;
+    border-radius: 7px;
+    color: #c1ccdc;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.menu__item--active {
+    color: #fff;
+    background: #354a69;
+}
+
+.team-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid #40516b;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.team-box span {
+    color: #9eacc0;
+    font-size: 11px;
+}
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px clamp(16px, 3vw, 42px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar__titles p {
+    margin: 0 0 7px;
+    color: #8995a8;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.online-dot {
+    color: #278b68;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.topbar button {
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: #426ab0;
+    cursor: pointer;
+}
+
+/* --- Карточки сводных показателей --- */
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.summary-card {
+    flex: 1 1 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e3e8f0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.summary-card span,
+.summary-card small {
+    color: #8793a5;
+    font-size: 11px;
+}
+
+.summary-card strong {
+    font-size: 27px;
+}
+
+.summary-card--late strong {
+    color: #d65b57;
+}
+
+/* --- Доска: несколько колонок с переносом --- */
+.board {
+    padding: 20px;
+    border: 1px solid #e4e9f1;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.board-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.board-heading h2,
+.activity h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.board-heading p {
+    margin: 0;
+    color: #8a96a8;
+    font-size: 11px;
+}
+
+.board-filter {
+    padding: 8px 11px;
+    border: 1px solid #e1e6ee;
+    border-radius: 6px;
+    color: #66748a;
+    font-size: 11px;
+}
+
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 15px;
+    min-height: 450px;
+}
+
+.task-column {
+    flex: 1 1 230px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f5f7fb;
+}
+
+.task-column--progress {
+    order: -1;
+}
+
+.task-column > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 2px 8px;
+}
+
+.task-column h3 {
+    margin: 0;
+    font-size: 13px;
+}
+
+.task-column > header span {
+    color: #7d8ba0;
+    font-size: 11px;
+}
+
+.task-card {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #e5e9f0;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.task-card--featured {
+    border-color: #b9c9e6;
+}
+
+.task-card__top,
+.task-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.priority {
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.priority--high {
+    color: #b74f4c;
+    background: #fdeceb;
+}
+
+.priority--medium {
+    color: #a47725;
+    background: #fff4d9;
+}
+
+.priority--low {
+    color: #398467;
+    background: #e7f6ef;
+}
+
+.task-card h4 {
+    margin: 12px 0 7px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.task-card p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin: 0 0 13px;
+    color: #8390a3;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.task-card__footer {
+    margin-top: 12px;
+    color: #929daf;
+    font-size: 10px;
+}
+
+.assignee {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    color: #315d50;
+    background: #d9eee5;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.assignee--blue {
+    color: #3e6095;
+    background: #e0e9fa;
+}
+
+.assignee--purple {
+    color: #6a5599;
+    background: #eee7fa;
+}
+
+.progress {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #e9edf4;
+}
+
+.progress span {
+    display: block;
+    width: 65%;
+    height: 100%;
+    background: #5c83c5;
+}
+
+.task-card small {
+    display: block;
+    margin-top: 6px;
+    color: #8290a4;
+    font-size: 9px;
+}
+
+.activity {
+    padding: 17px 19px;
+    border: 1px solid #e4e9f1;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.activity p {
+    overflow: hidden;
+    margin: 8px 0 0;
+    color: #7d899b;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Схлопывание margin: у двух соседних блочных абзацев вертикальные
+   margin могут объединиться по большему значению, а не сложиться.
+   Предотвращение: родитель .columns является flex-контейнером; его gap
+   задаёт расстояние явно. Для обычной блочной обёртки подойдёт flow-root. */
+.margin-demo p {
+    margin: 20px 0;
+}
+
+.margin-demo__wrapper {
+    display: flow-root;
+    padding: 1px;
+}
+
+@media (max-width: 850px) {
+    .app-shell {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex-basis: auto;
+        gap: 15px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .team-box {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar,
+    .topbar__right,
+    .board-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .workspace {
+        padding: 18px 12px;
+    }
+
+    .board {
+        padding: 12px;
+    }
+}
+
+.margin-demo-panel {
+    padding: 16px;
+    border: 1px solid #e4e9f1;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.margin-demo-panel h2 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.margin-demo p {
+    padding: 8px;
+    border-left: 3px solid #7d9bc8;
+    background: #f4f7fb;
+    font-size: 10px;
+}
+
+.margin-demo__wrapper {
+    display: flow-root;
+    padding: 1px 8px;
+    border: 1px dashed #b6c4d7;
+}
+
+.box-note {
+    margin: 10px 0 0;
+    color: #77869b;
+    font-size: 10px;
+}
