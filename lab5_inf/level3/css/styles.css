@@ -1,0 +1,605 @@
+/* --- Глобальная блочная модель --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Пример content-box: width 180px + padding 12px * 2 + border 1px * 2 = 206px. */
+.content-box-example {
+    box-sizing: content-box;
+    width: 180px;
+    padding: 12px;
+    border: 1px solid #bbb;
+}
+
+body {
+    margin: 0;
+    color: #26354a;
+    background: #f3f6fa;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Основной flex-каркас --- */
+.dashboard {
+    display: flex;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 245px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    width: 245px;
+    height: 100vh;
+    padding: 25px 17px;
+    color: #fff;
+    background: #17263d;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+.brand span {
+    display: block;
+    margin-top: 5px;
+    color: #8ca2c0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.company-switch {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+    border: 1px solid #3a4b64;
+    border-radius: 7px;
+}
+
+.company-switch small {
+    color: #94a4ba;
+    font-size: 9px;
+}
+
+.company-switch strong {
+    font-size: 12px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.navigation__link {
+    display: block;
+    padding: 12px 10px;
+    border-radius: 6px;
+    color: #c2cede;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.navigation__link--active {
+    color: #fff;
+    background: #344a69;
+}
+
+.sidebar__help {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: auto;
+    padding: 13px;
+    border-radius: 7px;
+    background: #263b58;
+    font-size: 11px;
+}
+
+.sidebar__help span {
+    color: #9eafc5;
+}
+
+.main {
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 26px clamp(15px, 2.5vw, 36px);
+}
+
+/* --- Верхняя строка --- */
+.topbar,
+.topbar__tools,
+.welcome-row,
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: #8593a7;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.period {
+    padding: 10px 12px;
+    border: 1px solid #e0e6ee;
+    border-radius: 6px;
+    color: #66758b;
+    background: #fff;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #fff;
+    background: #5679b2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.welcome-row h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.welcome-row p,
+.panel-heading p {
+    margin: 0;
+    color: #8794a7;
+    font-size: 10px;
+}
+
+.updated {
+    color: #8a96a7;
+    font-size: 10px;
+}
+
+/* --- Метрики. flex-basis задаёт исходную ширину в процентах --- */
+.metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.metric {
+    flex: 1 1 22%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px;
+    border: 1px solid #e4e9f0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.metric span {
+    min-width: 0;
+    overflow: hidden;
+    color: #78869a;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metric strong {
+    font-size: clamp(18px, 1.7vw, 25px);
+    white-space: nowrap;
+}
+
+.metric small {
+    color: #8995a6;
+    font-size: 9px;
+}
+
+.metric--balance {
+    border-top: 3px solid #3c9b79;
+}
+
+.metric--balance small {
+    color: #23845f;
+}
+
+/* --- Строка из двух flex-блоков: разные коэффициенты grow/shrink --- */
+.middle-row {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    min-width: 0;
+}
+
+.cash-panel {
+    flex: 3 1 58%;
+    min-width: 0;
+}
+
+.tax-panel {
+    flex: 2 2 32%;
+    min-width: 0;
+}
+
+.panel {
+    padding: 17px;
+    border: 1px solid #e3e8f0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.panel-heading {
+    align-items: flex-start;
+    margin-bottom: 17px;
+}
+
+.panel-heading h2 {
+    margin: 0 0 5px;
+    font-size: 14px;
+}
+
+.legend {
+    color: #7f8ca0;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.chart__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart__row > span {
+    flex: 0 0 22px;
+    color: #8793a5;
+    font-size: 9px;
+}
+
+.bar-pair {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bar-pair i,
+.bar-pair b {
+    display: block;
+    height: 7px;
+    border-radius: 5px;
+}
+
+.bar-pair i {
+    background: #5489c7;
+}
+
+.bar-pair b {
+    background: #8dd0b3;
+}
+
+.tax-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.date-box {
+    flex: 0 0 38px;
+    padding: 7px 3px;
+    border-radius: 6px;
+    color: #426ba9;
+    background: #edf3fc;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.date-box small {
+    font-size: 8px;
+}
+
+.tax-item > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.tax-item strong {
+    display: block;
+    overflow: hidden;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tax-item p {
+    margin: 5px 0 0;
+    color: #8793a5;
+    font-size: 9px;
+}
+
+.tax-status {
+    align-self: flex-start;
+    padding: 4px 6px;
+    border-radius: 4px;
+    color: #a57628;
+    background: #fff4dc;
+    font-size: 8px;
+}
+
+.tax-status--planned {
+    color: #3e7d66;
+    background: #e8f5ef;
+}
+
+/* --- Таблица задолженности --- */
+.debt-panel {
+    order: 1;
+    min-width: 0;
+}
+
+.panel-heading a,
+.all-payments {
+    color: #4b70aa;
+    font-size: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.table-wrap {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.debt-table {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 560px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 10px;
+}
+
+.debt-table span,
+.debt-table strong,
+.debt-table em {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.debt-table .company-name {
+    flex: 1.3 1 0%;
+    font-weight: 700;
+}
+
+.debt-table--head {
+    color: #8995a6;
+    font-size: 9px;
+}
+
+.debt-table strong {
+    font-weight: 700;
+}
+
+.status {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 7px;
+    border-radius: 4px;
+    font-size: 8px;
+    font-style: normal;
+}
+
+.status--late {
+    color: #b94f4d;
+    background: #fdeceb;
+}
+
+.status--wait {
+    color: #9b762d;
+    background: #fff5df;
+}
+
+/* --- Последние платежи --- */
+.payments-panel {
+    order: 2;
+}
+
+.payment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.payment-icon {
+    flex: 0 0 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    color: #25845f;
+    background: #e6f5ee;
+}
+
+.payment-icon--out {
+    color: #b65b55;
+    background: #fceeed;
+}
+
+.payment__info {
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.payment__info strong {
+    overflow: hidden;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payment__info small {
+    color: #8995a6;
+    font-size: 9px;
+}
+
+.payment > b {
+    flex: 0 1 105px;
+    min-width: 0;
+    text-align: right;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.income {
+    color: #23845f;
+}
+
+.expense {
+    color: #b95b55;
+}
+
+/* align-self: один элемент можно выровнять независимо от остальных. */
+.updated {
+    align-self: flex-end;
+}
+
+.footer {
+    align-self: center;
+    padding: 4px;
+    color: #9aa5b4;
+    font-size: 9px;
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        flex-basis: 210px;
+        width: 210px;
+    }
+
+    .metrics {
+        gap: 9px;
+    }
+
+    .metric {
+        flex-basis: 45%;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        gap: 14px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar__help,
+    .company-switch {
+        display: none;
+    }
+
+    .middle-row {
+        flex-direction: column;
+    }
+
+    .cash-panel,
+    .tax-panel {
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar,
+    .topbar__tools,
+    .welcome-row,
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .main {
+        padding: 18px 12px;
+    }
+
+    .metric {
+        flex-basis: 100%;
+    }
+
+    .legend {
+        white-space: normal;
+    }
+}
+
+.box-check {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px dashed #b6c4d7;
+    border-radius: 7px;
+    color: #75849a;
+    background: #fff;
+    font-size: 10px;
+}
