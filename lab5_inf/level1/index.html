@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки корпоративного профиля</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="profile-page">
+        <aside class="sidebar">
+            <div class="brand">NEXUS <span>BUSINESS</span></div>
+            <nav class="navigation">
+                <a href="#profile" class="navigation__link navigation__link--active">Профиль</a>
+                <a href="#company" class="navigation__link">Компания</a>
+                <a href="#security" class="navigation__link">Безопасность</a>
+                <a href="#notifications" class="navigation__link">Уведомления</a>
+            </nav>
+            <div class="sidebar__bottom">Корпоративный кабинет<br>Версия 1.0</div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div><p class="eyebrow">УПРАВЛЕНИЕ АККАУНТОМ</p><h1>Настройки профиля</h1></div>
+                <span class="topbar__user">АД</span>
+            </header>
+
+            <section class="intro" id="profile">
+                <div><h2>Корпоративный профиль</h2><p>Управляйте личными и рабочими данными вашей учётной записи.</p></div>
+                <span class="profile-status">● Профиль активен</span>
+            </section>
+
+            <section class="profile-card">
+                <div class="avatar">АД</div>
+                <div class="profile-card__info"><h2>Александр Демидов</h2><p>Администратор · Отдел информационных технологий</p><span class="tag">Основной аккаунт</span></div>
+                <button class="button button--light" type="button">Изменить фото</button>
+            </section>
+
+            <section class="settings-grid">
+                <article class="settings-card" id="company">
+                    <h2>Личные данные</h2><p class="card-description">Информация, отображаемая сотрудникам компании.</p>
+                    <div class="field"><label for="name">Имя и фамилия</label><input id="name" type="text" value="Александр Демидов"></div>
+                    <div class="field"><label for="email">Рабочая почта</label><input id="email" type="email" value="a.demidov@company.ru"></div>
+                    <div class="field"><label for="department">Отдел</label><input id="department" type="text" value="Информационные технологии"></div>
+                    <div class="field"><label for="phone">Телефон</label><input id="phone" type="tel" value="+7 (900) 123-45-67"></div>
+                </article>
+                <article class="settings-card" id="security">
+                    <h2>Параметры безопасности</h2><p class="card-description">Настройки защиты корпоративной учётной записи.</p>
+                    <div class="setting-row"><div><strong>Двухфакторная защита</strong><p>Дополнительное подтверждение входа</p></div><span class="switch switch--on">ВКЛ</span></div>
+                    <div class="setting-row"><div><strong>Уведомления о входе</strong><p>Сообщать о новых сеансах</p></div><span class="switch switch--on">ВКЛ</span></div>
+                    <div class="setting-row"><div><strong>Автовыход</strong><p>Завершать сеанс через 30 минут</p></div><span class="switch">ВЫКЛ</span></div>
+                    <div class="security-note">Последнее изменение пароля: 12 ноября 2026 г.</div>
+                </article>
+            </section>
+
+            <section class="notification-card" id="notifications">
+                <div><h2>Рабочие уведомления</h2><p>Получать важные сообщения о работе корпоративных сервисов.</p></div>
+                <span class="notification-count">3 категории включены</span>
+            </section>
+
+            <section class="model-demo"><strong>Проверка box-sizing</strong><span>Демонстрационный блок: content-box, ширина 100 px + отступы 20 px + рамка 4 px = 124 px.</span></section>
+            <footer class="actions"><span>Изменения не сохранены</span><button class="button button--primary" type="button">Сохранить изменения</button></footer>
+        </main>
+    </div>
+</body>
+</html>
