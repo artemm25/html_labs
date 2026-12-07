@@ -1,0 +1,352 @@
+/* --- Единая блочная модель --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* content-box оставлен только для демонстрации разницы размеров.
+   При width: 100px, padding: 10px и border: 2px итоговая ширина = 124px. */
+.demo-content-box {
+    box-sizing: content-box;
+    width: 100px;
+    padding: 10px;
+    border: 2px solid #222;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #202b3c;
+    background: #f3f5f9;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* --- Каркас страницы --- */
+.profile-page {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    flex: 0 0 245px;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    padding: 28px 18px;
+    color: #fff;
+    background: #17243a;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    display: block;
+    margin-top: 4px;
+    color: #8da1bf;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.navigation__link {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #c4cede;
+    text-decoration: none;
+}
+
+.navigation__link--active {
+    color: #fff;
+    background: #304665;
+}
+
+.sidebar__bottom {
+    align-self: flex-start;
+    margin-top: auto;
+    color: #91a1b9;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 30px clamp(18px, 4vw, 56px);
+}
+
+.topbar,
+.intro,
+.profile-card,
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar h1 {
+    margin: 4px 0 0;
+    font-size: 28px;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #7d8ba1;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.topbar__user,
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #4567a4;
+    font-weight: 700;
+}
+
+.topbar__user {
+    width: 42px;
+    height: 42px;
+}
+
+.intro h2,
+.profile-card h2,
+.settings-card h2,
+.notification-card h2 {
+    margin: 0 0 7px;
+    font-size: 18px;
+}
+
+.intro p,
+.profile-card p,
+.card-description,
+.notification-card p {
+    margin: 0;
+    color: #7c899d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-status {
+    color: #16865d;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.profile-card,
+.settings-card,
+.notification-card {
+    padding: 22px;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.avatar {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    font-size: 18px;
+}
+
+.profile-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    color: #496ca7;
+    background: #edf2fb;
+    font-size: 11px;
+}
+
+.button {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.button--light {
+    color: #425675;
+    background: #eef2f8;
+}
+
+.button--primary {
+    color: #fff;
+    background: #4168aa;
+}
+
+/* --- Две группы параметров --- */
+.settings-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 18px;
+}
+
+.settings-card {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+.settings-card:first-child {
+    flex: 1 1 340px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.field label {
+    color: #58677e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    height: 40px;
+    padding: 0 11px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    color: #26364d;
+    background: #fbfcfe;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.setting-row strong {
+    font-size: 13px;
+}
+
+.setting-row p {
+    margin: 5px 0 0;
+    color: #8793a5;
+    font-size: 11px;
+}
+
+.switch {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: #7c8798;
+    background: #edf0f4;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.switch--on {
+    color: #167c57;
+    background: #e4f5ed;
+}
+
+.security-note {
+    margin-top: 18px;
+    padding: 11px;
+    border-radius: 6px;
+    color: #6b7890;
+    background: #f4f6fa;
+    font-size: 11px;
+}
+
+.notification-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.notification-count {
+    align-self: center;
+    color: #4c6ca3;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.actions {
+    margin-top: auto;
+    padding-top: 8px;
+    color: #8a95a6;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    .profile-page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex-basis: auto;
+        gap: 18px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        padding: 22px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar,
+    .intro,
+    .profile-card,
+    .notification-card,
+    .actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.model-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px dashed #9aa9bd;
+    border-radius: 7px;
+    color: #64748a;
+    background: #fff;
+    font-size: 11px;
+}
