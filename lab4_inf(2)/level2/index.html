@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мониторинг сети связи</title>
+  <link rel="stylesheet" href="../css/medium.css">
+  <style>
+    /* Внутренний способ: дополнительная подсветка статуса панели. */
+    .live-caption { color: rgb(21, 128, 91); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="network-app">
+    <header class="topbar">
+      <div><p class="eyebrow">ЦЕНТР МОНИТОРИНГА</p><h1 id="network-title">Сеть связи</h1></div>
+      <div class="system-state"><i></i><span class="live-caption">Система работает штатно</span></div>
+    </header>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="active" href="#nodes">Узлы</a>
+      <a href="#metrics">Метрики</a>
+      <a href="#events">Журнал событий</a>
+    </nav>
+    <main>
+      <section class="metric-row" id="metrics">
+        <article class="metric"><span>Узлов в сети</span><strong>18</strong><small>из 20 зарегистрированных</small></article>
+        <article class="metric"><span>Средняя задержка</span><strong>24 <small>мс</small></strong><small>норма до 50 мс</small></article>
+        <article class="metric"><span>Потери пакетов</span><strong>0,4%</strong><small>допустимо до 1%</small></article>
+        <article class="metric metric--alert"><span>Предупреждения</span><strong>2</strong><small>требуют проверки</small></article>
+      </section>
+      <section class="content-panel" id="nodes">
+        <div class="section-heading"><div><h2>Состояние узлов</h2><p>Текущие показатели доступности и задержки</p></div><span class="live-badge">● LIVE</span></div>
+        <div class="node-grid">
+          <article class="node-card"><div><b>CORE-01</b><span class="state state--ok">Активен</span></div><p>Центральный маршрутизатор</p><strong>12 мс</strong><small>Потери: 0%</small></article>
+          <article class="node-card"><div><b>EDGE-02</b><span class="state state--ok">Активен</span></div><p>Пограничный узел № 2</p><strong>28 мс</strong><small>Потери: 0,2%</small></article>
+          <article class="node-card"><div><b>SW-07</b><span class="state state--warn">Проверка</span></div><p>Коммутатор участка B</p><strong>86 мс</strong><small>Потери: 1,4%</small></article>
+          <article class="node-card"><div><b>GW-03</b><span class="state state--ok">Активен</span></div><p>Шлюз резервного канала</p><strong>31 мс</strong><small>Потери: 0,1%</small></article>
+        </div>
+      </section>
+      <section class="content-panel" id="events">
+        <div class="section-heading"><div><h2>Журнал событий</h2><p>Последние зарегистрированные изменения</p></div></div>
+        <div class="event-list">
+          <article class="event"><time>10:42:18</time><span class="event-level event-level--warn">WARN</span><p><b>SW-07:</b> превышен порог задержки — 86 мс.</p></article>
+          <article class="event"><time>10:35:02</time><span class="event-level event-level--info">INFO</span><p><b>CORE-01:</b> проверка доступности завершена успешно.</p></article>
+          <article class="event"><time>10:21:44</time><span class="event-level event-level--info">INFO</span><p><b>GW-03:</b> резервный канал доступен.</p></article>
+        </div>
+      </section>
+      <p class="footnote">Данные демонстрационные. Обновление показателей выполняется при поступлении телеметрии.</p>
+    </main>
+  </div>
+</body>
+</html>
