@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Диспетчер энергосети</title>
+  <link rel="stylesheet" href="../css/advanced.css">
+  <style>
+    /* Внутренний CSS: пояснение о тестовом режиме панели. */
+    .demo-note { color: rgb(177, 205, 241); font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="energy-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">⚡</span><span>GRID<span class="brand-sub">CONTROL CENTER</span></span></div>
+      <p class="nav-caption">ДИСПЕТЧЕРСКАЯ</p>
+      <nav aria-label="Разделы панели">
+        <ul class="nav-list">
+          <li><a class="nav-link nav-link--active" href="#overview">Обзор сети</a></li>
+          <li><a class="nav-link" href="#substations">Подстанции</a></li>
+          <li><a class="nav-link" href="#feeders">Фидеры</a></li>
+          <li><a class="nav-link" href="#journal">Аварийный журнал</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-bottom"><span>СМЕНА № 2</span><b>Диспетчер: А. С. Петров</b><small>Дежурство до 20:00</small></div>
+    </aside>
+    <main class="main-content" id="overview">
+      <header class="page-top">
+        <div><p class="eyebrow">ЭНЕРГОСИСТЕМА / МОНИТОРИНГ</p><h1 id="main-heading">Оперативная панель энергосети</h1><p class="demo-note">Демонстрационный интерфейс диспетчера · данные условные</p></div>
+        <div class="top-tools"><label class="search-label">Поиск узла <input type="text" placeholder="Например, ПС-110"></label><div class="top-status"><span class="online-dot"></span> Связь с контроллерами активна <b>11:42:08</b></div></div>
+      </header>
+      <section class="kpi-row">
+        <article class="kpi"><span>Общая нагрузка</span><strong>84,6 <small>МВт</small></strong><em>+2,1% к предыдущему часу</em></article>
+        <article class="kpi"><span>Подстанции в работе</span><strong>12 <small>/ 12</small></strong><em class="good">Все объекты доступны</em></article>
+        <article class="kpi"><span>Активные фидеры</span><strong>36 <small>/ 38</small></strong><em>2 в резерве</em></article>
+        <article class="kpi kpi--warning"><span>Аварийные события</span><strong>2</strong><em class="bad">Требуется внимание</em></article>
+      </section>
+      <section class="panel" id="substations">
+        <div class="panel-heading"><div><h2>Подстанции и нагрузка</h2><p>Текущая загрузка оборудования по объектам</p></div><span class="live-tag">● ONLINE</span></div>
+        <div class="station-list">
+          <article class="station"><div class="station-main"><b>ПС-110 «Центральная»</b><span>4 фидера · 110/10 кВ</span></div><div class="load"><div><b>28,4 МВт</b><span>72%</span></div><i><em style="width:72%"></em></i></div><span class="station-state state-ok">Норма</span></article>
+          <article class="station"><div class="station-main"><b>ПС-35 «Северная»</b><span>3 фидера · 35/10 кВ</span></div><div class="load"><div><b>17,8 МВт</b><span>58%</span></div><i><em style="width:58%"></em></i></div><span class="station-state state-ok">Норма</span></article>
+          <article class="station"><div class="station-main"><b>ПС-110 «Промышленная»</b><span>5 фидеров · 110/10 кВ</span></div><div class="load"><div><b>31,2 МВт</b><span>91%</span></div><i class="load-high"><em style="width:91%"></em></i></div><span class="station-state state-warn">Высокая нагрузка</span></article>
+          <article class="station"><div class="station-main"><b>ПС-35 «Южная»</b><span>2 фидера · 35/10 кВ</span></div><div class="load"><div><b>7,2 МВт</b><span>43%</span></div><i><em style="width:43%"></em></i></div><span class="station-state state-ok">Норма</span></article>
+        </div>
+      </section>
+      <div class="lower-grid">
+        <section class="panel" id="feeders">
+          <div class="panel-heading"><div><h2>Состояние фидеров</h2><p>Контроль линий распределения</p></div></div>
+          <div class="feeder-table">
+            <div class="table-row table-head"><span>Фидер</span><span>Ток</span><span>Статус</span></div>
+            <div class="table-row"><b>F-110-01</b><span>186 А</span><span class="state-ok">В норме</span></div>
+            <div class="table-row"><b>F-110-02</b><span>224 А</span><span class="state-warn">Нагрузка</span></div>
+            <div class="table-row"><b>F-35-04</b><span>98 А</span><span class="state-ok">В норме</span></div>
+          </div>
+        </section>
+        <section class="panel alerts-panel" id="journal">
+          <div class="panel-heading"><div><h2>Аварийный журнал</h2><p>Последние события системы</p></div><span class="alert-count">2</span></div>
+          <article class="alert-item"><span class="alert-mark">!</span><div><b>ПС-110 «Промышленная»</b><p>Нагрузка трансформатора достигла 91%.</p><time>11:38 · Предупреждение</time></div></article>
+          <article class="alert-item alert-item--critical"><span class="alert-mark">!</span><div><b>Фидер F-110-02</b><p>Превышен контрольный ток линии.</p><time>11:26 · Требуется проверка</time></div></article>
+        </section>
+      </div>
+      <footer>GRID CONTROL · Лабораторная работа № 4 · Вариант 6 · Продвинутый уровень</footer>
+    </main>
+  </div>
+</body>
+</html>
