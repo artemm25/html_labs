@@ -1,0 +1,88 @@
+/* Общие параметры сайта «Мой мир» */
+@font-face { font-family: "Open Sans"; src: url(fonts/OpenSans-Regular.ttf); }
+@font-face { font-family: "Open Sans"; font-weight: 700; src: url(fonts/OpenSans-Bold.ttf); }
+@font-face { font-family: Montserrat; font-weight: 700; src: url(fonts/Montserrat_700Bold.ttf); }
+:root {
+  --ink: #303943; --blue: #174a78; --nav: #103653; --gold: #d9a441;
+  --bg: #f4f7fa; --panel: #fff; --tint: #e8f1f8; --line: #cbd8e3;
+  --muted: #51667a; --gap: 1rem; --pad: 1.25rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--bg);
+  font: 1rem/1.5 "Open Sans", Arial, sans-serif; overflow-wrap: anywhere; }
+[hidden], .switch, .burger { display: none; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.skip { position: absolute; top: -10rem; background: var(--panel); z-index: 3; }
+.skip:focus { top: 0; padding: 1rem; }
+h1, h2, h3, #logo { font-family: Montserrat, Arial, sans-serif; line-height: 1.23; }
+h1, h2, h3, p, figure, ul { margin: 0; }
+h1, h2, h3 { color: var(--blue); }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.24rem; }
+h3 { font-size: 1.03rem; }
+p + p { margin-top: .55rem; }
+picture { display: block; }
+img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: .65rem; }
+figcaption, .note { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+/* Общий каркас и обе боковые панели */
+.layout {
+  display: grid; width: min(96%, 80rem); margin: 1rem auto; gap: var(--gap);
+  grid-template-columns: 11rem minmax(0, 1fr) 12rem;
+  grid-template-areas: "head head head" "left body right" "foot foot foot";
+  align-items: start;
+}
+header, footer { display: grid; align-items: center; gap: 1rem; color: white;
+  padding: 1.1rem var(--pad); background: var(--nav); border-radius: .85rem; }
+header { grid-area: head; grid-template-columns: auto 1fr auto; }
+footer { grid-area: foot; grid-template-columns: 1fr auto; font-size: .88rem; }
+header a, footer a { color: white; }
+#logo { font-size: 1.48rem; white-space: nowrap; }
+#logo::before { content: "◢"; color: #ffce74; margin-right: .48rem; }
+nav ul, .row, .friends, .tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+}
+nav ul { justify-content: center; list-style: none; padding: 0; gap: .3rem; }
+nav a { display: block; padding: .55rem .78rem; border-radius: .5rem; }
+nav a:hover, nav a[aria-current] { color: #103653; background: #ffda92; }
+.left { grid-area: left; }
+.right { grid-area: right; }
+main { grid-area: body; display: flex; flex-direction: column; gap: var(--gap); }
+main, section, article, .cards > *, .profile > * { min-width: 0; }
+aside, section, article, dialog {
+  background: var(--panel); padding: var(--pad); border: 1px solid var(--line);
+  border-radius: .85rem; color: var(--ink);
+}
+aside { font-size: .91rem; padding: 1rem; }
+aside h2, .eyebrow { font-size: .78rem; letter-spacing: .075em;
+  color: var(--muted); text-transform: uppercase; font-weight: bold; }
+aside a { display: block; margin-top: .72rem; }
+aside p, section > * + *, article > * + * { margin-top: .72rem; }
+.right { border-top: 4px solid var(--gold); }
+.cards { display: grid; gap: .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.profile { display: grid; grid-template-columns: 32% 1fr; gap: 1.2rem; align-items: center; }
+.row, .friends { align-items: stretch; }
+.row > *, .friends > * { flex: 1 1 11rem; }
+article { background: var(--tint); padding: 1rem; }
+.friends article { text-align: center; }
+.friends img { border-radius: 50%; width: 6rem; margin: auto; }
+.flow { display: flex; align-items: center; gap: .6rem; }
+.flow strong { padding: .8rem; background: var(--tint); border-radius: .5rem;
+  text-align: center; flex: 1; }
+.flow i { color: var(--blue); font-style: normal; font-size: 1.35rem; }
+@media (width < 1024px) {
+  .layout { grid-template-columns: 1fr 1fr;
+    grid-template-areas: "head head" "body body" "left right" "foot foot"; }
+  header { grid-template-columns: 1fr; }
+  nav ul { flex-direction: column; align-items: stretch; }
+}
+@media (width < 768px) {
+  .layout { grid-template-columns: 100%;
+    grid-template-areas: "head" "body" "left" "right" "foot"; }
+  .profile, footer { grid-template-columns: 100%; }
+  .profile img { max-width: 11rem; }
+  .flow { flex-direction: column; }
+  .flow i { transform: rotate(90deg); }
+}

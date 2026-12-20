@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="СПС. Учебная модель мониторинга. Данные имитируют показания трекера на горном маршруте.">
+  <title>СПС — Мой мир</title>
+  <link rel="icon" href="images/sea.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<div class="layout">
+<header>
+<a id="logo" href="index.html">Мой мир</a>
+<nav id="nav" aria-label="Главная навигация"><ul><li><a href="index.html">Главная</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="friends.html">Друзья</a></li>
+<li><a href="hobbies.html">Увлечения</a></li>
+<li><a href="group.html">Группа</a></li>
+<li><a href="sps.html" aria-current="page">СПС</a></li>
+</ul>
+</nav>
+</header>
+<aside class="left" aria-label="Содержание">
+<h2>На странице</h2><a href="#architecture">Мониторинг маршрутов</a><a href="#layers">Архитектурные слои</a><a href="#stack">Технологии и развитие</a>
+</aside>
+<main id="content">
+<section id="architecture">
+<h1>Мониторинг маршрутов</h1>
+<p>Трекер отправляет координаты и показания датчиков. Диспетчер следит за маршрутом группы и видит предупреждения о перегреве устройства.</p>
+<div class="flow" id="flow" aria-live="polite"><strong>Трекер</strong><i aria-hidden="true">→</i><strong>Сервис маршрутов</strong><i aria-hidden="true">→</i><strong>Диспетчер</strong>
+</div>
+<p class="note" id="relation">Трекер передаёт измерения сервису. Сервис сообщает диспетчеру о тревоге.</p>
+</section>
+<section id="layers">
+<h2>Архитектурные слои</h2>
+<div class="cards">
+<article>
+<h3>Сбор</h3>
+<p>Датчик и GPS-модуль передают пакет по MQTT.</p>
+</article>
+<article>
+<h3>Обработка</h3>
+<p>Шлюз принимает пакет. Правила сравнивают температуру с порогом.</p>
+</article>
+<article>
+<h3>Отображение</h3>
+<p>Веб-панель получает статус по HTTPS и показывает его диспетчеру.</p>
+</article>
+</div>
+</section>
+<section id="stack">
+<h2>Технологии и развитие</h2>
+<p>В модели для обмена используются MQTT и HTTPS, для обработки данных — Python, для хранения — PostgreSQL. В браузере работает учебный интерфейс с примерами данных.</p>
+<p>Следующий этап — сохранять точки при потере связи и передавать их после восстановления сети. Для инфраструктуры РТК ИТ можно предусмотреть отдельный модуль обмена событиями мониторинга.</p>
+</section>
+</main>
+<aside class="right" aria-label="Заметка">
+<h2>На заметку</h2>
+<p>Учебная модель мониторинга. Данные имитируют показания трекера на горном маршруте.</p><a href="hobbies.html#diary">Дневник поездок</a>
+</aside>
+<footer><span>© 2026 Артем Мирзаханян</span><a href="#top">Наверх ↑</a>
+</footer>
+</div>
+</body>
+</html>
