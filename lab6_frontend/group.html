@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Группа. Расписание и список студентов служат примером. Занятия проходят по подгруппам.">
+  <title>Группа — Мой мир</title>
+  <link rel="icon" href="images/sea.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<div class="layout">
+<header>
+<a id="logo" href="index.html">Мой мир</a>
+<input class="switch" type="checkbox" id="toggle" aria-controls="nav"><label class="burger" for="toggle"><i></i>Меню</label>
+<nav id="nav" aria-label="Главная навигация"><ul><li><a href="index.html">Главная</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="friends.html">Друзья</a></li>
+<li><a href="hobbies.html">Увлечения</a></li>
+<li><a href="group.html" aria-current="page">Группа</a></li>
+<li><a href="sps.html">СПС</a></li>
+</ul>
+</nav>
+</header>
+<aside class="left" aria-label="Содержание">
+<h2>На странице</h2><a href="#students">Группа ПИЖ-б-о-26-2</a><a href="#schedule">Расписание</a><a href="#signup">Регистрация</a>
+</aside>
+<main id="content">
+<section id="students">
+<h1>Группа ПИЖ-б-о-26-2</h1>
+<p>Северо-Кавказский федеральный университет. На занятиях мы изучаем структуру веб-страниц и вместе проверяем учебные проекты.</p>
+<div class="cards">
+<article>
+<h3>Подгруппа 1</h3>
+<p>Разметка и навигация</p>
+</article>
+<article>
+<h3>Подгруппа 2</h3>
+<p>Стили и тестирование</p>
+</article>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Состав группы">
+<table id="roster"><caption>Состав группы</caption>
+<thead>
+<tr><th scope="col">Фамилия</th><th scope="col">Имя</th><th scope="col">Подгруппа</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Мирзаханян</th><td>Артем</td><td>1</td>
+</tr>
+<tr><th scope="row">Орлов</th><td>Илья</td><td>2</td>
+</tr>
+<tr><th scope="row">Иванова</th><td>Анна</td><td>1</td>
+</tr>
+<tr><th scope="row">Соколов</th><td>Максим</td><td>2</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="3">Учебный список</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="schedule">
+<h2>Расписание</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Занятия по подгруппам">
+<table><caption>Занятия по подгруппам</caption>
+<thead>
+<tr><th scope="col">День</th><th scope="col">Время</th><th scope="col">Предмет</th><th scope="col">Подгруппа</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2">Понедельник</th><td>09:00</td><td>Математика</td><td>1</td>
+</tr>
+<tr><td>10:40</td><td>Математика</td><td>2</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2">Среда</th><td>09:00</td><td>Frontend-разработка</td><td>1</td>
+</tr>
+<tr><td>10:40</td><td>Frontend-разработка</td><td>2</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="4">Пример расписания на неделю</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="signup">
+<h2>Регистрация</h2>
+<form id="register" action="demo" method="post" enctype="multipart/form-data">
+<fieldset><legend>Данные студента</legend>
+<div class="fields"><label for="first">Имя<input type="text" id="first" name="first" required minlength="2"></label>
+<label for="last">Фамилия<input type="text" id="last" name="last" required minlength="2"></label>
+<label for="birthday">Дата рождения<input type="date" id="birthday" name="birthday" required min="1900-01-01" max="2026-12-31"></label>
+<label for="country">Страна<select id="country" name="country" required ><option value="">Выберите…</option><option>Россия</option><option>Армения</option><option>Грузия</option><option>Италия</option><option>Другая</option></select></label>
+</div>
+<fieldset><legend>Пол</legend>
+<div class="tools"><label><input type="radio" name="sex" value="m" required>Мужской</label><label><input type="radio" name="sex" value="f">Женский</label>
+</div>
+</fieldset>
+<div class="fields"><label for="password">Пароль<input type="password" id="password" name="password" required minlength="8" autocomplete="new-password"></label>
+<label for="confirm">Подтверждение пароля<input type="password" id="confirm" name="confirm" required minlength="8" autocomplete="new-password"></label>
+</div><label for="photo">Фотография<input type="file" id="photo" name="photo" accept="image/*"></label>
+<label><input type="checkbox" name="agree" required>Принимаю условия регистрации</label>
+<button type="submit">Зарегистрироваться</button>
+<output aria-live="polite"></output>
+</fieldset>
+</form>
+</section>
+</main>
+<aside class="right" aria-label="Заметка">
+<h2>На заметку</h2>
+<p>Расписание и список студентов служат примером. Занятия проходят по подгруппам.</p><a href="hobbies.html#diary">Дневник поездок</a>
+</aside>
+<footer><span>© 2026 Артем Мирзаханян</span><a href="#top">Наверх ↑</a>
+</footer>
+</div>
+<script src="forms.js"></script>
+</body>
+</html>

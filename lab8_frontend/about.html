@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Обо мне. Для связи по учебным вопросам используйте демонстрационный адрес student@example.com.">
+  <title>Обо мне — Мой мир</title>
+  <link rel="icon" href="images/sea.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<div class="layout">
+<header>
+<a id="logo" href="index.html">Мой мир</a>
+<input class="switch" type="checkbox" id="toggle" aria-controls="nav"><label class="burger" for="toggle"><i></i>Меню</label>
+<nav id="nav" aria-label="Главная навигация"><ul><li><a href="index.html">Главная</a></li>
+<li><a href="about.html" aria-current="page">Обо мне</a></li>
+<li><a href="friends.html">Друзья</a></li>
+<li><a href="hobbies.html">Увлечения</a></li>
+<li><a href="group.html">Группа</a></li>
+<li><a href="sps.html">СПС</a></li>
+</ul>
+</nav>
+<button type="button" id="theme" >Тёмная тема</button>
+</header>
+<aside class="left" aria-label="Содержание">
+<h2>На странице</h2><a href="#intro">Обо мне</a><a href="#interests">Мои интересы</a><a href="#skills">Навыки</a>
+</aside>
+<main id="content">
+<section id="intro">
+<h1>Обо мне</h1>
+<div class="profile"><img src="images/portrait.svg" width="360" height="420" alt="Условный портрет Артема">
+  <div>
+<h2>Артем Мирзаханян</h2>
+<p>Я учусь в Северо-Кавказском федеральном университете в группе ПИЖ-б-о-26-2. На занятиях по веб-разработке собираю свой первый сайт.</p>
+</div>
+</div><button type="button" id="bioButton" aria-controls="bio" aria-expanded="false">Показать подробности</button>
+<p id="bio" hidden>После занятий я разбираю фотографии из поездок. Для каждой заметки подбираю иллюстрацию и отмечаю остановки на маршруте.</p>
+</section>
+<section id="interests">
+<h2>Мои интересы</h2>
+<div class="cards">
+<article>
+<h3>Искусство</h3>
+<p>Люблю смотреть, как меняется море на полотнах Айвазовского.</p>
+</article>
+<article>
+<h3>Распорядок дня</h3>
+<p>Утром учусь, вечером повторяю материал и планирую поездки.</p>
+</article>
+<article>
+<h3>Разработка</h3>
+<p>Проверяю, как выглядит один и тот же сайт на разных экранах.</p>
+</article>
+</div>
+</section>
+<section id="skills">
+<h2>Навыки</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Учебный прогресс">
+<table><caption>Учебный прогресс</caption>
+<thead>
+<tr><th scope="col">Навык</th><th scope="col">Уровень</th><th scope="col">Год освоения</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">HTML5</th><td>Средний</td><td>2026</td>
+</tr>
+<tr><th scope="row">CSS Grid</th><td>Средний</td><td>2026</td>
+</tr>
+<tr><th scope="row">Git</th><td>Базовый</td><td>2026</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="3">Год начала работы с технологией</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+</main>
+<aside class="right" aria-label="Заметка">
+<h2>На заметку</h2>
+<p>Для связи по учебным вопросам используйте демонстрационный адрес student@example.com.</p><a href="hobbies.html#diary">Дневник поездок</a>
+</aside>
+<footer><span>© 2026 Артем Мирзаханян &nbsp; <time>00:00:00</time></span><a href="#top">Наверх ↑</a>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

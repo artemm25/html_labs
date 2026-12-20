@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="СПС. Учебная модель мониторинга. Данные имитируют показания трекера на горном маршруте.">
+  <title>СПС — Мой мир</title>
+  <link rel="icon" href="images/sea.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<div class="layout">
+<header>
+<a id="logo" href="index.html">Мой мир</a>
+<input class="switch" type="checkbox" id="toggle" aria-controls="nav"><label class="burger" for="toggle"><i></i>Меню</label>
+<nav id="nav" aria-label="Главная навигация"><ul><li><a href="index.html">Главная</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="friends.html">Друзья</a></li>
+<li><a href="hobbies.html">Увлечения</a></li>
+<li><a href="group.html">Группа</a></li>
+<li><a href="sps.html" aria-current="page">СПС</a></li>
+</ul>
+</nav>
+<button type="button" id="theme" >Тёмная тема</button>
+</header>
+<aside class="left" aria-label="Содержание">
+<h2>На странице</h2><a href="#architecture">Мониторинг маршрутов</a><a href="#layers">Архитектурные слои</a><a href="#interfaces">Матрица интерфейсов</a><a href="#registry">Реестр компонентов</a><a href="#telemetry">Телеметрия</a><a href="#config">Конфигурация</a><a href="#stack">Технологии и развитие</a>
+</aside>
+<main id="content">
+<section id="architecture">
+<h1>Мониторинг маршрутов</h1>
+<p>Трекер отправляет координаты и показания датчиков. Диспетчер следит за маршрутом группы и видит предупреждения о перегреве устройства.</p>
+<div class="tools" id="modes"><button type="button" data-mode="0">Контекст</button><button type="button" data-mode="1">Контейнеры</button><button type="button" data-mode="2">Компоненты</button>
+</div>
+<div class="flow" id="flow" aria-live="polite"><strong>Трекер</strong><i aria-hidden="true">→</i><strong>Сервис маршрутов</strong><i aria-hidden="true">→</i><strong>Диспетчер</strong>
+</div>
+<p class="note" id="relation">Трекер передаёт измерения сервису. Сервис сообщает диспетчеру о тревоге.</p>
+</section>
+<section id="layers">
+<h2>Архитектурные слои</h2>
+<div class="cards">
+<article>
+<h3>Сбор</h3>
+<p>Датчик и GPS-модуль передают пакет по MQTT.</p>
+</article>
+<article>
+<h3>Обработка</h3>
+<p>Шлюз принимает пакет. Правила сравнивают температуру с порогом.</p>
+</article>
+<article>
+<h3>Отображение</h3>
+<p>Веб-панель получает статус по HTTPS и показывает его диспетчеру.</p>
+</article>
+</div>
+</section>
+<section id="interfaces">
+<h2>Матрица интерфейсов</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Передача данных между компонентами">
+<table><caption>Передача данных между компонентами</caption>
+<thead>
+<tr><th scope="col">Источник</th><th scope="col">Получатель</th><th scope="col">Интерфейс</th><th scope="col">Данные</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Трекер</th><td>Шлюз</td><td>MQTT</td><td>Координаты</td>
+</tr>
+<tr><th scope="row">Шлюз</th><td>Правила</td><td>JSON</td><td>Измерения</td>
+</tr>
+<tr><th scope="row">Правила</th><td>Архив</td><td>SQL</td><td>События</td>
+</tr>
+<tr><th scope="row">API</th><td>Панель</td><td>HTTPS</td><td>Статус</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="4">Учебная схема обмена</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="registry">
+<h2>Реестр компонентов</h2>
+<label for="filter">Тип компонента</label><select id="filter"><option value="">Все типы</option><option>Устройство</option><option>Сервис</option><option>Хранилище</option><option>Клиент</option></select>
+<p id="links" aria-live="polite">
+</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Группировка по типам">
+<table id="components"><caption>Группировка по типам</caption>
+<thead>
+<tr><th scope="col">Тип</th><th scope="col">Компонент</th><th scope="col">Назначение</th><th scope="col">Технология</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Устройство</th><td>Трекер</td><td>Передать точку</td><td>GPS, MQTT</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3">Сервис</th><td>Шлюз</td><td>Принять пакет</td><td>MQTT</td>
+</tr>
+<tr><td>Правила</td><td>Проверить порог</td><td>Python</td>
+</tr>
+<tr><td>API</td><td>Вернуть статус</td><td>REST</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th scope="row">Хранилище</th><td>Архив</td><td>Сохранить ряд</td><td>PostgreSQL</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th scope="row">Клиент</th><td>Панель</td><td>Показать статус</td><td>HTML, CSS, JS</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="4">Шесть компонентов</td>
+</tr></tfoot>
+</table>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Функции слоёв">
+<table><caption>Функции слоёв</caption>
+<thead>
+<tr><th scope="col">Слой</th><th scope="col">Вход</th><th scope="col">Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Сбор</th><td>Сигнал датчика</td><td>Пакет MQTT</td>
+</tr>
+<tr><th scope="row">Обработка</th><td>Пакет</td><td>Событие</td>
+</tr>
+<tr><th scope="row">Представление</th><td>Событие</td><td>Статус</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="3">Слои связаны через явные интерфейсы</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="telemetry">
+<h2>Телеметрия</h2>
+<input id="only" type="checkbox"><label for="only">Только тревоги</label>
+<div class="scroll" tabindex="0" role="region" aria-label="Показания датчиков трекера">
+<table id="sensors"><caption>Показания датчиков трекера</caption>
+<thead>
+<tr><th scope="col">Время</th><th scope="col">Датчик</th><th scope="col">Значение</th><th scope="col">Ед. изм.</th><th scope="col">Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr class="reading"><th scope="row">10:00:01</th><td>Температура</td><td>45,2<span class="meter" style="--value:45%"></span></td><td>°C</td><td class="ok">Норма</td>
+</tr>
+<tr class="reading"><th scope="row">10:00:02</th><td>Давление</td><td>101,3<span class="meter" style="--value:57%"></span></td><td>кПа</td><td class="ok">Норма</td>
+</tr>
+<tr class="reading"><th scope="row">10:00:03</th><td>Температура</td><td>76,0<span class="meter" style="--value:76%"></span></td><td>°C</td><td class="warn">Предупреждение</td>
+</tr>
+<tr class="critical"><th scope="row">10:00:04</th><td>Температура</td><td>87,5<span class="meter" style="--value:88%"></span></td><td>°C</td><td class="alarm">Тревога</td>
+</tr>
+<tr class="reading"><th scope="row">10:00:05</th><td>Вибрация</td><td>0,02<span class="meter" style="--value:20%"></span></td><td>g</td><td class="ok">Норма</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="5">Температура от 75 °C вызывает предупреждение, от 80 °C — тревогу.</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="config">
+<h2>Конфигурация</h2>
+<form id="setup" action="demo" method="post">
+<fieldset><legend>Настройки устройства</legend>
+<div class="fields"><label for="device">Название устройства<input type="text" id="device" name="device" required value="Трекер-06" minlength="2"></label>
+<label for="sensor">Тип датчика<select id="sensor" name="sensor" required ><option value="">Выберите…</option><option>Температура</option><option>Давление</option><option>Напряжение</option><option>Вибрация</option></select></label>
+<label for="interval">Период опроса, мс<input type="number" id="interval" name="interval" required min="100" max="60000" value="1000"></label>
+<label for="threshold">Порог срабатывания<input type="number" id="threshold" name="threshold" required step="0.1" value="80"></label>
+</div>
+<fieldset><legend>Режим работы</legend>
+<div class="tools"><label><input name="mode" type="radio" value="0" checked>Обычный</label><label><input name="mode" type="radio" value="1" >Отладочный</label><label><input name="mode" type="radio" value="2" >Тестовый</label>
+</div>
+</fieldset><label><input type="checkbox" name="log" >Вести журнал</label><label for="comment">Комментарий по архитектуре<textarea id="comment" name="comment" maxlength="400" rows="3"></textarea></label>
+<label for="channel">Канал связи<input type="text" id="channel" name="channel" value="MQTT" disabled></label>
+<button type="submit">Применить настройки</button>
+<output aria-live="polite"></output>
+</fieldset>
+</form>
+</section>
+<section id="stack">
+<h2>Технологии и развитие</h2>
+<p>В модели для обмена используются MQTT и HTTPS, для обработки данных — Python, для хранения — PostgreSQL. В браузере работает учебный интерфейс с примерами данных.</p>
+<p>Следующий этап — сохранять точки при потере связи и передавать их после восстановления сети. Для инфраструктуры РТК ИТ можно предусмотреть отдельный модуль обмена событиями мониторинга.</p>
+</section>
+</main>
+<aside class="right" aria-label="Заметка">
+<h2>На заметку</h2>
+<p>Учебная модель мониторинга. Данные имитируют показания трекера на горном маршруте.</p><a href="hobbies.html#diary">Дневник поездок</a>
+</aside>
+<footer><span>© 2026 Артем Мирзаханян &nbsp; <time>00:00:00</time></span><a href="#top">Наверх ↑</a>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

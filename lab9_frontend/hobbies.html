@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Увлечения. В мае 2024 года я побывал в Грузии. Больше всего запомнилась дорога к Казбеку.">
+  <title>Увлечения — Мой мир</title>
+  <link rel="icon" href="images/sea.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<div class="layout">
+<header>
+<a id="logo" href="index.html">Мой мир</a>
+<input class="switch" type="checkbox" id="toggle" aria-controls="nav"><label class="burger" for="toggle"><i></i>Меню</label>
+<nav id="nav" aria-label="Главная навигация"><ul><li><a href="index.html">Главная</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="friends.html">Друзья</a></li>
+<li><a href="hobbies.html" aria-current="page">Увлечения</a></li>
+<li><a href="group.html">Группа</a></li>
+<li><a href="sps.html">СПС</a></li>
+</ul>
+</nav>
+<button type="button" id="theme" >Тёмная тема</button>
+</header>
+<aside class="left" aria-label="Содержание">
+<h2>На странице</h2><a href="#gallery">Мои увлечения</a><a href="#diary">Дневник путешественника</a><a href="#ratings">Любимые занятия</a><a href="#todo">Список дел</a><a href="#route">Карта маршрута</a>
+</aside>
+<main id="content">
+<section id="gallery">
+<h1>Мои увлечения</h1>
+<figure><img src="images/dusk.svg" alt="Закат над морем" width="900" height="310"><figcaption>Морской пейзаж. Иллюстрация к заметке об Айвазовском.</figcaption>
+</figure>
+<div class="tools"><button type="button" id="prev" >Назад</button><button type="button" id="next" >Вперёд</button>
+</div>
+<div class="tools thumbs"><button type="button" data-i="0" aria-label="Закат над морем"><img src="images/dusk.svg" alt="Закат над морем"></button><button type="button" data-i="1" aria-label="Горная долина"><img src="images/peaks.svg" alt="Горная долина"></button><button type="button" data-i="2" aria-label="Парусник в бухте"><img src="images/sea.svg" alt="Парусник в бухте"></button>
+</div>
+<p>На картинах Ивана Айвазовского я сначала замечаю свет. В «Девятом вале» он пробивается сквозь волну, и вода кажется прозрачной.</p>
+</section>
+<section id="diary">
+<h2>Дневник путешественника</h2>
+<div class="cards">
+<article><img src="images/georgia.webp" alt="Церковь Гергети на фоне заснеженных гор в Грузии" width="1920" height="1205">
+<h3>Грузия</h3>
+<p>Из Тбилиси я отправился в Кахетию. У церкви Гергети запомнился вид на Казбек.</p>
+</article>
+<article><img src="images/italy.webp" alt="Колизей в Риме в солнечный день" width="900" height="600">
+<h3>Италия</h3>
+<p>В Риме я осмотрел Колизей, а во Флоренции провёл утро в галерее Уффици.</p>
+</article>
+</div>
+</section>
+<section id="ratings">
+<h2>Любимые занятия</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Моя оценка по пятибалльной шкале">
+<table><caption>Моя оценка по пятибалльной шкале</caption>
+<thead>
+<tr><th scope="col">Название</th><th scope="col">Описание</th><th scope="col">Оценка</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Искусство</th><td>Морские пейзажи</td><td>5</td>
+</tr>
+<tr><th scope="row">Путешествия</th><td>Походы и музеи</td><td>5</td>
+</tr>
+<tr><th scope="row">Веб-разработка</th><td>Вёрстка сайта</td><td>4</td>
+</tr>
+</tbody>
+<tfoot>
+<tr><td colspan="3">Максимальная оценка равна 5</td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="todo">
+<h2>Список дел</h2>
+<form method="post" id="taskForm"><label for="task">Новая задача<input type="text" id="task" name="task" required maxlength="100" pattern=".*[^ ].*"></label>
+<button type="submit">Добавить</button>
+</form><ul class="tasks" id="tasks"></ul>
+<p class="note" id="storageNote">Список сохраняется в этом браузере.</p>
+</section>
+<section id="route">
+<h2>Карта маршрута</h2>
+<p>Отметьте точку на схеме. Координаты отсчитываются от левого верхнего угла.</p><button id="map" type="button" aria-label="Выбрать точку на карте"><img src="images/map.svg" alt="Схема пути через перевал к лагерю"><span id="pin" hidden></span></button><output id="coords" aria-live="polite">Метка ещё не установлена.</output>
+</section>
+</main>
+<aside class="right" aria-label="Заметка">
+<h2>На заметку</h2>
+<p>В мае 2024 года я побывал в Грузии. Больше всего запомнилась дорога к Казбеку.</p><a href="sps.html">Мониторинг</a>
+</aside>
+<footer><span>© 2026 Артем Мирзаханян &nbsp; <time>00:00:00</time></span><a href="#top">Наверх ↑</a>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
