@@ -1,0 +1,17 @@
+@use "../abstracts/mixins" as m;
+
+header,
+main,
+footer {
+  margin: 2rem auto;
+  width: min(92%, 1100px);
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+
+  @include m.until {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,9 @@
+@use "../abstracts/mixins" as m;
+
+.board {
+  @include m.grid;
+
+  @include m.from {
+    @include m.grid(3);
+  }
+}

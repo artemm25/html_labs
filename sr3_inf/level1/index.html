@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ресурсы микроконтроллера</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../index.html">← Все задания</a>
+        <small>ВАРИАНТ 06　 /　 УРОВЕНЬ 01</small>
+      </nav>
+      <h1>Ресурсы микроконтроллера</h1>
+    </header>
+    <main class="board">
+      <article class="card card--expanded">
+        <span class="status status--ok"></span>
+        <h2>Память</h2>
+        <div class="card__value">58 МБ</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="58"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--expanded">
+        <span class="status status--warn"></span>
+        <h2>Загрузка ядра</h2>
+        <div class="card__value">81%</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="81"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--expanded">
+        <span class="status status--fault"></span>
+        <h2>Порт UART</h2>
+        <div class="card__value">Ошибка</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="99"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--compact">
+        <span class="status status--idle"></span>
+        <h2>Шина SPI</h2>
+        <div class="card__value">0 Кбит/с</div>
+        <progress class="meter" aria-label="Использование" value="0" max="100"></progress>
+      </article>
+      <article class="card card--compact">
+        <span class="status status--charge"></span>
+        <h2>Аккумулятор</h2>
+        <div class="card__value">45%</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="45"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--compact">
+        <span class="status status--online"></span>
+        <h2>Wi-Fi</h2>
+        <div class="card__value">−63 дБм</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="63"
+          max="100"
+        ></progress>
+      </article>
+    </main>
+    <footer>СКФУ　 /　 Мирзаханян А. Г.　 /　 ПИЖ-б-о-26-2</footer>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Диспетчер энергосети</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../index.html">← Все задания</a>
+        <small>ВАРИАНТ 06　 /　 УРОВЕНЬ 02</small>
+      </nav>
+      <h1>Диспетчер энергосети</h1>
+    </header>
+    <main class="board">
+      <article class="card card--expanded">
+        <span class="status status--ok"></span>
+        <h2>ПС-01</h2>
+        <div class="card__value">58 МВт</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="58"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--expanded">
+        <span class="status status--warn"></span>
+        <h2>ПС-02</h2>
+        <div class="card__value">81 МВт</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="81"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--expanded">
+        <span class="status status--fault"></span>
+        <h2>ПС-03</h2>
+        <div class="card__value">99 МВт</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="99"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--compact">
+        <span class="status status--idle"></span>
+        <h2>Резерв</h2>
+        <div class="card__value">0 МВт</div>
+        <progress class="meter" aria-label="Использование" value="0" max="100"></progress>
+      </article>
+      <article class="card card--compact">
+        <span class="status status--charge"></span>
+        <h2>Накопитель</h2>
+        <div class="card__value">45%</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="45"
+          max="100"
+        ></progress>
+      </article>
+      <article class="card card--compact">
+        <span class="status status--online"></span>
+        <h2>ПС-04</h2>
+        <div class="card__value">63 МВт</div>
+        <progress
+          class="meter"
+          aria-label="Использование"
+          value="63"
+          max="100"
+        ></progress>
+      </article>
+    </main>
+    <footer>СКФУ　 /　 Мирзаханян А. Г.　 /　 ПИЖ-б-о-26-2</footer>
+  </body>
+</html>

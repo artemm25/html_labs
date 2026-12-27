@@ -1,0 +1,17 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/functions" as f;
+
+body {
+  background: #edf3fa;
+  color: f.foreground(false);
+  font: t.$size t.$font;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, f.rem(54));
+}
+
+a {
+  color: t.$brand;
+}

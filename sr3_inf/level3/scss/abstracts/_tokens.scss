@@ -1,0 +1,32 @@
+$brand: #095e56 !default;
+$gap: 16px;
+$radius: 16px;
+$font: arial, sans-serif;
+$size: 16px;
+$break: 768px;
+$states: (
+  ok: (
+    #146342,
+    "Норма",
+  ),
+  warn: (
+    #814409,
+    "Внимание",
+  ),
+  fault: (
+    #972738,
+    "Авария",
+  ),
+  idle: (
+    #485266,
+    "Ожидание",
+  ),
+  charge: (
+    #564798,
+    "Заряд",
+  ),
+  online: (
+    #175daf,
+    "В сети",
+  ),
+);

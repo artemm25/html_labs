@@ -1,0 +1,20 @@
+@use "sass:list";
+@use "../abstracts/tokens" as t;
+@use "../abstracts/functions" as f;
+
+.status {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: t.$radius;
+  color: f.foreground(true);
+}
+
+@each $key, $pair in t.$states {
+  .status--#{$key} {
+    background: list.nth($pair, 1);
+
+    &::before {
+      content: list.nth($pair, 2);
+    }
+  }
+}

@@ -1,0 +1,26 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/mixins" as m;
+@use "../abstracts/functions" as f;
+
+.card {
+  @include m.raised;
+
+  background: white;
+  border-radius: t.$radius;
+  padding: t.$gap;
+
+  &__value {
+    color: t.$brand;
+    font-size: f.rem(32);
+    font-weight: bold;
+  }
+
+  &--compact {
+    padding: 1rem;
+  }
+
+  &--expanded {
+    border-top: 4px solid t.$brand;
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,125 @@
+@charset "UTF-8";
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #edf3fa;
+  color: #102844;
+  font:
+    16px arial,
+    sans-serif;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.375rem);
+}
+
+a {
+  color: #673793;
+}
+
+header,
+main,
+footer {
+  margin: 2rem auto;
+  width: min(92%, 1100px);
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+@media (width < 768px) {
+  nav {
+    flex-direction: column;
+  }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (width >= 768px) {
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.card {
+  box-shadow: 0 6px 15px rgba(8, 42, 68, 0.0784313725);
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+}
+.card__value {
+  color: #673793;
+  font-size: 2rem;
+  font-weight: bold;
+}
+.card--compact {
+  padding: 1rem;
+}
+.card--expanded {
+  border-top: 4px solid #673793;
+  padding: 1.25rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 16px;
+  color: white;
+}
+
+.status--ok {
+  background: #146342;
+}
+.status--ok::before {
+  content: 'Норма';
+}
+
+.status--warn {
+  background: #814409;
+}
+.status--warn::before {
+  content: 'Внимание';
+}
+
+.status--fault {
+  background: #972738;
+}
+.status--fault::before {
+  content: 'Авария';
+}
+
+.status--idle {
+  background: #485266;
+}
+.status--idle::before {
+  content: 'Ожидание';
+}
+
+.status--charge {
+  background: #564798;
+}
+.status--charge::before {
+  content: 'Заряд';
+}
+
+.status--online {
+  background: #175daf;
+}
+.status--online::before {
+  content: 'В сети';
+}
+
+.meter {
+  width: 100%;
+  margin: 1rem 0;
+  accent-color: #673793;
+}
