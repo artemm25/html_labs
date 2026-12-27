@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Журналы серверов</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/script.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../index.html">← Все задания</a>
+        <small>ВАРИАНТ 06　 /　 УРОВЕНЬ 02</small>
+      </nav>
+      <h1>Журналы серверов</h1>
+    </header>
+    <main class="stack">
+      <section class="card stack">
+        <h2>Учебная имитация запросов</h2>
+        <div class="row">
+          <label>
+            Сценарий
+            <select id="mode">
+              <option value="ok">Успех</option>
+              <option value="error">Ошибка узла</option>
+              <option value="slow">Таймаут</option>
+              <option value="retry">Сбой первой попытки</option>
+              <option value="offline">Нет сети</option>
+            </select>
+          </label>
+          <button id="start">Загрузить</button>
+          <button id="chain">Цепочка then</button>
+          <button id="compare">Сравнить методы</button>
+          <button id="cancel" disabled>Отмена</button>
+        </div>
+        <output aria-live="polite">Готово к загрузке</output>
+      </section>
+      <section class="card">
+        <h2>Сводка</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Источник</th>
+                <th scope="col">Результат</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Протокол</h2>
+        <div class="result"></div>
+      </section>
+    </main>
+    <footer>СКФУ　 /　 Мирзаханян А. Г.　 /　 ПИЖ-б-о-26-2</footer>
+  </body>
+</html>

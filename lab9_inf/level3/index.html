@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Нагрузка подстанций</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/script.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../index.html">← Все задания</a>
+        <small>ВАРИАНТ 06　 /　 УРОВЕНЬ 03</small>
+      </nav>
+      <h1>Нагрузка подстанций</h1>
+    </header>
+    <main class="stack">
+      <div class="row">
+        <button id="full">Все записи</button>
+        <button id="single">Одна запись</button>
+        <button id="empty">Пустой массив</button>
+      </div>
+      <div class="grid" id="metrics"></div>
+      <section class="card">
+        <h2>Сортировка по убыванию</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Узел</th>
+                <th scope="col">Группа</th>
+                <th scope="col">Нагрузка, %</th>
+                <th scope="col">Статус</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="card result"></div>
+      <details>
+        <summary>CSV</summary>
+        <pre class="scroll"></pre>
+      </details>
+    </main>
+    <footer>СКФУ　 /　 Мирзаханян А. Г.　 /　 ПИЖ-б-о-26-2</footer>
+  </body>
+</html>
