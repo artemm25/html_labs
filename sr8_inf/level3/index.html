@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Энергосеть</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const choice = localStorage.getItem('theme') || 'auto';
+        root.dataset.theme =
+          choice === 'auto'
+            ? matchMedia('(prefers-color-scheme:dark)').matches
+              ? 'dark'
+              : 'light'
+            : choice;
+        root.dataset.color = localStorage.getItem('color') || 'green';
+        root.style.setProperty('--scale', localStorage.getItem('scale') || '1');
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/script.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../index.html">← Все задания</a>
+        <small>ВАРИАНТ 06　 /　 УРОВЕНЬ 03</small>
+      </nav>
+      <h1>Энергосеть</h1>
+    </header>
+    <main class="stack">
+      <section class="card">
+        <h2>Оформление</h2>
+        <div class="row">
+          <label>
+            Тема
+            <select id="theme">
+              <option value="auto">Системная</option>
+              <option value="light">Светлая</option>
+              <option value="dark">Тёмная</option>
+              <option value="contrast">Высокий контраст</option>
+            </select>
+          </label>
+          <label>
+            Акцент
+            <select id="color">
+              <option value="green">Изумрудный</option>
+              <option value="blue">Синий</option>
+              <option value="berry">Вишнёвый</option>
+            </select>
+          </label>
+          <button id="minus">Уменьшить</button>
+          <output></output>
+          <button id="plus">Увеличить</button>
+        </div>
+      </section>
+      <div class="grid">
+        <article class="card card--primary">
+          <h2>Северная</h2>
+          <div class="card__value">62%</div>
+          Норма
+        </article>
+        <article class="card">
+          <h2>Восточная</h2>
+          <div class="card__value">98%</div>
+          Авария
+        </article>
+        <article class="card">
+          <h2>Западная</h2>
+          <div class="card__value">75%</div>
+          Резерв
+        </article>
+      </div>
+    </main>
+    <footer>СКФУ　 /　 Мирзаханян А. Г.　 /　 ПИЖ-б-о-26-2</footer>
+  </body>
+</html>
