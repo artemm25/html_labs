@@ -1,0 +1,261 @@
+/* Общие размеры и цветовые роли */
+:root {
+  --ink: #172944;
+  --paper: #eef3f8;
+  --card: white;
+  --accent: #095e56;
+  --line: #cbd7df;
+  --muted: #465a70;
+  --gap: clamp(14px, 2vw, 24px);
+  --scale: 1;
+  --font: Arial, sans-serif;
+  --radius: 18px;
+  --pad: clamp(16px, 3vw, 34px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: calc(1rem * var(--scale))/1.5 var(--font);
+  overflow-wrap: anywhere;
+}
+header,
+main,
+footer {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+header {
+  padding: 2em 0 1.5em;
+}
+nav,
+.row,
+form {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+a,
+summary {
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  margin: 0 0 0.6em;
+}
+h1 {
+  font-size: clamp(2em, 4vw, 3.8em);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 0.45em 0;
+}
+h2 {
+  font-size: 1.3em;
+}
+h3 {
+  font-size: 1.1em;
+}
+small,
+footer {
+  color: var(--muted);
+}
+footer {
+  padding: 2em 0;
+}
+small {
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+ul,
+ol {
+  padding-left: 1.3em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: var(--gap);
+}
+.card,
+details,
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  min-width: 0;
+}
+.card__value {
+  font-size: 1.65em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stack {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+button,
+.button,
+input,
+textarea,
+select {
+  font: inherit;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  padding: 0.6em 1em;
+  color: inherit;
+  background: var(--card);
+  border-radius: 10px;
+}
+label {
+  display: grid;
+  gap: 0.3em;
+  max-width: 100%;
+}
+textarea {
+  width: 100%;
+  min-height: 7em;
+}
+button,
+.button {
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: wait;
+}
+button:hover,
+.button:hover {
+  filter: brightness(0.88);
+}
+:focus-visible {
+  outline: 3px solid #d17200;
+  outline-offset: 3px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 0.75em;
+  border-bottom: 1px solid var(--line);
+}
+.scroll {
+  overflow: auto;
+}
+meter,
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.tag {
+  display: inline-block;
+  font-size: 0.83em;
+  background: var(--paper);
+  padding: 0.32em 0.8em;
+  border-radius: 20px;
+  font-weight: bold;
+}
+dt {
+  font-weight: bold;
+}
+dd {
+  margin: 0 0 1em;
+}
+.result {
+  white-space: pre-wrap;
+}
+.wide {
+  grid-column: 1/-1;
+}
+@media (max-width: 500px) {
+  th,
+  td {
+    padding: 0.45em;
+  }
+  header {
+    padding-top: 1em;
+  }
+}
+/* Высота рабочей области за вычетом шапки */
+:root {
+  --top: 4rem;
+}
+body {
+  padding-top: var(--top);
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: var(--card);
+  height: var(--top);
+  padding: 0 4%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+header small {
+  display: none;
+}
+header h1 {
+  font-size: clamp(0.95rem, 2vw, 1.6rem);
+  margin: 0;
+}
+header a {
+  font-size: 0.85em;
+}
+main {
+  min-height: calc(100vh - var(--top));
+  width: min(94%, 80rem);
+  padding-block: max(1rem, 2vw);
+  align-content: start;
+}
+.responsive {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 2rem);
+}
+.menu {
+  grid-column: 1/-1;
+}
+.scroll table {
+  min-width: 560px;
+}
+.responsive {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.menu {
+  gap: 2em;
+} /* Планшет */
+@media (max-width: 1023.98px) {
+  .responsive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+} /* Телефон */
+@media (max-width: 767.98px) {
+  .responsive {
+    grid-template-columns: 1fr;
+  }
+  .menu {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.4em;
+  }
+}
